@@ -1,0 +1,156 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Upload Assignments</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #f4f7fb;
+      padding: 30px;
+    }
+
+    .container {
+      max-width: 700px;
+      margin: auto;
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 25px;
+      color: #1e3a8a;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: bold;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 15px;
+    }
+
+    textarea {
+      resize: vertical;
+      height: 100px;
+    }
+
+    button {
+      width: 100%;
+      padding: 14px;
+      background: #2563eb;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #1d4ed8;
+    }
+
+    .message {
+      margin-top: 20px;
+      text-align: center;
+      color: green;
+      font-weight: bold;
+    }
+
+    .nav {
+      text-align: center;
+      margin-top: 20px;
+    }
+
+    .nav a {
+      text-decoration: none;
+      color: #2563eb;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>Upload Assignment</h1>
+
+    <div class="form-group">
+      <label>Student Name</label>
+      <input type="text" id="studentName" placeholder="Enter your name">
+    </div>
+
+    <div class="form-group">
+      <label>Assignment Title</label>
+      <input type="text" id="assignmentTitle" placeholder="Enter assignment title">
+    </div>
+
+    <div class="form-group">
+      <label>Description</label>
+      <textarea id="description" placeholder="Write assignment details"></textarea>
+    </div>
+
+    <div class="form-group">
+      <label>Upload File</label>
+      <input type="file" id="fileUpload">
+    </div>
+
+    <button onclick="submitAssignment()">Submit Assignment</button>
+
+    <div class="message" id="message"></div>
+
+    <div class="nav">
+      <a href="deadlines.html">Go to Track Deadlines Page</a>
+    </div>
+  </div>
+
+  <script>
+    function submitAssignment() {
+      const studentName = document.getElementById('studentName').value;
+      const assignmentTitle = document.getElementById('assignmentTitle').value;
+      const description = document.getElementById('description').value;
+      const fileUpload = document.getElementById('fileUpload').value;
+      const message = document.getElementById('message');
+
+      if(studentName === '' || assignmentTitle === '' || description === '' || fileUpload === '') {
+        alert('Please fill all fields');
+        return;
+      }
+
+      message.innerHTML = 'Assignment submitted successfully!';
+
+      document.getElementById('studentName').value = '';
+      document.getElementById('assignmentTitle').value = '';
+      document.getElementById('description').value = '';
+      document.getElementById('fileUpload').value = '';
+    }
+  </script>
+
+</body>
+</html>
+```
+
+---
+
